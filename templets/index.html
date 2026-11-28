@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXORA AI | By Shekhar</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <div>
+                    <h2>NEXORA</h2>
+                    <small>Your friendly assistant</small>
+                </div>
+            </div>
+
+            <button class="new-chat" onclick="newChat()">
+                + New Chat
+            </button>
+
+            <div class="sidebar-section">
+                <p class="section-title">ABOUT</p>
+
+                <div class="sidebar-info">
+                    <span>✧</span>
+                    <span>Python Powered</span>
+                </div>
+
+                <div class="sidebar-info">
+                    <span>◈</span>
+                    <span>Smart Responses</span>
+                </div>
+
+                <div class="sidebar-info">
+                    <span>◷</span>
+                    <span>Chat Memory</span>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="online-dot"></div>
+                System Online
+            </div>
+
+        </aside>
+
+
+        <!-- Main chat section -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h3>Smart Assistant</h3>
+                    <p>Your personal virtual companion</p>
+                </div>
+
+                <button id="theme-toggle"
+                        class="theme-button"
+                        aria-label="Toggle theme">
+                    ☾
+                </button>
+
+            </header>
+
+
+            <!-- Chat area -->
+            <section class="chat-area">
+
+                <div id="welcome-screen" class="welcome-screen">
+
+                    <div class="welcome-icon">✦</div>
+
+                    <h1>Hey there! 👋</h1>
+
+                    <h2>How can I help you today?</h2>
+
+                    <p>
+                        I'm NEXORA, your friendly virtual assistant.
+                        Ask me something and let's start a conversation.
+                    </p>
+
+                    <div class="suggestion-grid">
+
+                        <button class="suggestion"
+                                onclick="sendSuggestion('How are you?')">
+                            <span>☀</span>
+                            <strong>Start a conversation</strong>
+                            <small>Say hello to NEXORA</small>
+                        </button>
+
+                        <button class="suggestion"
+                                onclick="sendSuggestion('What is Python?')">
+                            <span>⌘</span>
+                            <strong>Learn Python</strong>
+                            <small>Explore programming basics</small>
+                        </button>
+
+                        <button class="suggestion"
+                                onclick="sendSuggestion('Who created you?')">
+                            <span>✧</span>
+                            <strong>Meet NEXORA</strong>
+                            <small>Know more about me</small>
+                        </button>
+
+                        <button class="suggestion"
+                                onclick="sendSuggestion('What can you do?')">
+                            <span>◇</span>
+                            <strong>Explore features</strong>
+                            <small>See what I can help with</small>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div id="chat-box" class="chat-box"></div>
+
+            </section>
+
+
+            <!-- Message composer -->
+            <div class="composer-section">
+
+                <div class="input-area">
+
+                    <input
+                        type="text"
+                        id="user-input"
+                        placeholder="Message Nexora..."
+                        maxlength="1000"
+                        autocomplete="off"
+                    >
+
+                    <button id="send-button"
+                            onclick="sendMessage()"
+                            aria-label="Send message">
+                        ➤
+                    </button>
+
+                </div>
+
+                <p class="input-note">
+                    NEXORA can make mistakes. Check important information.
+                </p>
+
+            </div>
+
+
+            <footer class="chat-footer">
+                NEXORA <span>by Shekhar</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+</body>
+</html>
