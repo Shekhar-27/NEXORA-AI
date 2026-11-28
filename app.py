@@ -14,14 +14,18 @@ from database import (
 
 load_dotenv()
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder="templates",
+    static_folder="static"
+)
 
 app.secret_key = os.getenv("FLASK_SECRET_KEY") or os.urandom(32)
 
 api_key = os.getenv("GEMINI_API_KEY")
 
 if not api_key:
-    raise ValueError("Gemini API key not found in .env file")
+    raise ValueError("GEMINI_API_KEY is missing in Render Environment Variables")
 
 client = genai.Client(api_key=api_key)
 
