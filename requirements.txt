@@ -1,3 +1,4 @@
 Flask
 rapidfuzz
 gunicorn
+google-genai
