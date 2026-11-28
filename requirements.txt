@@ -2,3 +2,4 @@ Flask
 rapidfuzz
 gunicorn
 google-genai
+python-dotenv
